@@ -1,0 +1,10 @@
+[package]
+name = "ddex_ern43_cwr_validator_core"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency Rust core for DDEX ERN 4.3 & CISAC CWR identifier checksums and trailer verification."
+
+[lib]
+name = "ddex_ern43_cwr_validator_core"
+path = "src/lib.rs"
