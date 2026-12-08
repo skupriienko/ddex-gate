@@ -3,7 +3,7 @@
 import re
 import xml.etree.ElementTree as ET
 
-from ddex_ern43_cwr_validator.identifiers import (
+from ddex_gate.identifiers import (
     BCP47_RE,
     ISO8601_TZ_DATETIME_RE,
     validate_dpid,
@@ -11,7 +11,7 @@ from ddex_ern43_cwr_validator.identifiers import (
     validate_iso8601_duration,
     validate_isrc,
 )
-from ddex_ern43_cwr_validator.models import Severity, ValidationIssue, ValidationReport
+from ddex_gate.models import Severity, ValidationIssue, ValidationReport
 
 ERN43_NAMESPACE = "http://ddex.net/xml/ern/43"
 XXE_PATTERN = re.compile(r"<!\s*(?:DOCTYPE|ENTITY)\b", re.IGNORECASE)

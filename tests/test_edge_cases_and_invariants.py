@@ -3,10 +3,10 @@
 import re
 from pathlib import Path
 
-from ddex_ern43_cwr_validator.ack_explainer import explain_ack
-from ddex_ern43_cwr_validator.cwr_parser import validate_cwr
-from ddex_ern43_cwr_validator.ern43_validator import validate_ern43
-from ddex_ern43_cwr_validator.storage import AuditVault
+from ddex_gate.ack_explainer import explain_ack
+from ddex_gate.cwr_parser import validate_cwr
+from ddex_gate.ern43_validator import validate_ern43
+from ddex_gate.storage import AuditVault
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")

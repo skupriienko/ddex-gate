@@ -8,11 +8,11 @@ from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from ddex_ern43_cwr_validator.ack_explainer import SAMPLE_ACK_CWR, explain_ack
-from ddex_ern43_cwr_validator.cwr_parser import SAMPLE_CWR_V21, validate_cwr
-from ddex_ern43_cwr_validator.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
-from ddex_ern43_cwr_validator.models import AckExplanationReport, ValidationReport
-from ddex_ern43_cwr_validator.storage import AuditVault, verify_paddle_signature
+from ddex_gate.ack_explainer import SAMPLE_ACK_CWR, explain_ack
+from ddex_gate.cwr_parser import SAMPLE_CWR_V21, validate_cwr
+from ddex_gate.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
+from ddex_gate.models import AckExplanationReport, ValidationReport
+from ddex_gate.storage import AuditVault, verify_paddle_signature
 
 
 class PayloadRequest(BaseModel):
@@ -37,7 +37,7 @@ class McpRequest(BaseModel):
 
 
 def _security_headers() -> dict[str, str]:
-    from ddex_ern43_cwr_validator.ui import CSP_HEADER
+    from ddex_gate.ui import CSP_HEADER
 
     return {
         "Content-Security-Policy": CSP_HEADER,
@@ -63,19 +63,19 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     def serve_ui() -> Response:
-        from ddex_ern43_cwr_validator.ui import UI_HTML
+        from ddex_gate.ui import UI_HTML
 
         return HTMLResponse(content=UI_HTML, headers=_security_headers())
 
     @app.get("/ui.css")
     def serve_css() -> Response:
-        from ddex_ern43_cwr_validator.ui import UI_CSS
+        from ddex_gate.ui import UI_CSS
 
         return Response(content=UI_CSS, media_type="text/css", headers=_security_headers())
 
     @app.get("/ui.js")
     def serve_js() -> Response:
-        from ddex_ern43_cwr_validator.ui import UI_JS
+        from ddex_gate.ui import UI_JS
 
         return Response(content=UI_JS, media_type="application/javascript", headers=_security_headers())
 

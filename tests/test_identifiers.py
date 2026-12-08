@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from ddex_ern43_cwr_validator.identifiers import (
+from ddex_gate.identifiers import (
     parse_cwr_share,
     validate_dpid,
     validate_icpn,

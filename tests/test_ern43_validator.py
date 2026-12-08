@@ -1,6 +1,6 @@
 """Tests for DDEX ERN 4.3 / 4.3.2 XML validation."""
 
-from ddex_ern43_cwr_validator.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
+from ddex_gate.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
 
 
 def test_valid_sample_ern43_passes() -> None:

@@ -1,4 +1,4 @@
-# Commercial License & SLA (`ddex-ern43-cwr-validator`)
+# Commercial License & SLA (`ddex-gate`)
 
 This project is dual-licensed:
 

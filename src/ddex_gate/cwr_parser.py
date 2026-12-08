@@ -3,13 +3,13 @@
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from ddex_ern43_cwr_validator.identifiers import (
+from ddex_gate.identifiers import (
     parse_cwr_share,
     validate_ipi_base,
     validate_ipi_name,
     validate_iswc,
 )
-from ddex_ern43_cwr_validator.models import Severity, ValidationIssue, ValidationReport
+from ddex_gate.models import Severity, ValidationIssue, ValidationReport
 
 ALLOWED_SENDER_TYPES = {"PB", "SO", "WR", "AA"}
 ALLOWED_EDI_STANDARDS = {"01.10", "02.10", "02.20"}

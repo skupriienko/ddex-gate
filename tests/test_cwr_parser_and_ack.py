@@ -1,7 +1,7 @@
 """Tests for CISAC CWR v2.1/v2.2 fixed-width parser, royalty splits, and ACK/MSG explainer."""
 
-from ddex_ern43_cwr_validator.ack_explainer import SAMPLE_ACK_CWR, explain_ack
-from ddex_ern43_cwr_validator.cwr_parser import SAMPLE_CWR_V21, validate_cwr
+from ddex_gate.ack_explainer import SAMPLE_ACK_CWR, explain_ack
+from ddex_gate.cwr_parser import SAMPLE_CWR_V21, validate_cwr
 
 
 def test_valid_sample_cwr_passes() -> None:

@@ -3,9 +3,9 @@
 import json
 import time
 
-from ddex_ern43_cwr_validator.ack_explainer import SAMPLE_ACK_CWR, explain_ack
-from ddex_ern43_cwr_validator.cwr_parser import SAMPLE_CWR_V21, validate_cwr
-from ddex_ern43_cwr_validator.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
+from ddex_gate.ack_explainer import SAMPLE_ACK_CWR, explain_ack
+from ddex_gate.cwr_parser import SAMPLE_CWR_V21, validate_cwr
+from ddex_gate.ern43_validator import SAMPLE_ERN43_XML, validate_ern43
 
 
 def run_benchmark(iterations: int = 500) -> dict[str, float | int]:

@@ -75,7 +75,7 @@ class ValidationReport(BaseModel):
                 {
                     "tool": {
                         "driver": {
-                            "name": "ddex-ern43-cwr-validator",
+                            "name": "ddex-gate",
                             "version": "1.0.0",
                             "rules": list(rules_seen.values()),
                         }

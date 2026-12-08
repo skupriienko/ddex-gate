@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ddex-ern43-cwr-validator"
-version = "1.0.0"
-description = "Industrial-grade DDEX ERN 4.3/4.3.2 & CISAC CWR v2.1/v2.2 validator, royalty split auditor, and ACK/MSG explainer."
+name = "ddex-gate"
+version = "1.0.1"
+description = "Eliminate DSP ingest rejections and royalty-split disputes before delivery. Validates DDEX ERN 4.3/4.3.2 XML, CISAC CWR v2.1/v2.2, publisher shares, and ACK/MSG explanations."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -31,14 +31,15 @@ dependencies = [
 ]
 
 [project.scripts]
-ddex-cwr-validator = "ddex_ern43_cwr_validator.cli:main"
-ddex-cwr-check = "ddex_ern43_cwr_validator.cli:main"
+ddex-gate = "ddex_gate.cli:main"
+ddex-cwr-validator = "ddex_gate.cli:main"
+ddex-cwr-check = "ddex_gate.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ddex_ern43_cwr_validator = ["py.typed"]
+ddex_gate = ["py.typed"]
 
 [tool.ruff]
 target-version = "py311"
@@ -61,3 +62,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -q"
+
+[tool.mutmut]
+paths_to_mutate = ["src/ddex_gate"]
+tests_dir = ["tests"]

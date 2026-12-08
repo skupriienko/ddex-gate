@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "ddex_ern43_cwr_validator_core"
-version = "1.0.0"
+name = "ddex_gate_core"
+version = "1.0.1"

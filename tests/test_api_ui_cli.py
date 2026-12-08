@@ -9,11 +9,11 @@ from pathlib import Path
 from fastapi import FastAPI
 from pytest import MonkeyPatch
 
-from ddex_ern43_cwr_validator.ack_explainer import SAMPLE_ACK_CWR
-from ddex_ern43_cwr_validator.api import create_app
-from ddex_ern43_cwr_validator.cli import main as cli_main
-from ddex_ern43_cwr_validator.cwr_parser import SAMPLE_CWR_V21
-from ddex_ern43_cwr_validator.ern43_validator import SAMPLE_ERN43_XML
+from ddex_gate.ack_explainer import SAMPLE_ACK_CWR
+from ddex_gate.api import create_app
+from ddex_gate.cli import main as cli_main
+from ddex_gate.cwr_parser import SAMPLE_CWR_V21
+from ddex_gate.ern43_validator import SAMPLE_ERN43_XML
 
 with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
@@ -118,7 +118,7 @@ def test_mcp_jsonrpc_and_sarif_and_cli(tmp_path: Path, capsys: object) -> None:
 
 
 def test_offline_token_and_cli_verify_license(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
-    from ddex_ern43_cwr_validator.storage import create_offline_token, verify_offline_token
+    from ddex_gate.storage import create_offline_token, verify_offline_token
 
     monkeypatch.setenv("DDEX_CWR_OFFLINE_SECRET", "offline_secret_123")
     monkeypatch.setenv("DDEX_CWR_DB_PATH", str(tmp_path / "audit.db"))

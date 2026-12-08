@@ -1,6 +1,6 @@
 """CISAC CWR Society ACK & MSG return file explainer."""
 
-from ddex_ern43_cwr_validator.models import AckExplanationItem, AckExplanationReport, AckMessageItem
+from ddex_gate.models import AckExplanationItem, AckExplanationReport, AckMessageItem
 
 ACK_STATUS_MAP: dict[str, tuple[str, str]] = {
     "CO": ("Conflict (CO)", "Resolve overlapping ownership claim with conflicting publisher/society."),
