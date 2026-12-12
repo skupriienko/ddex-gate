@@ -1,6 +1,6 @@
 [package]
 name = "ddex_gate_core"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency Rust core for DDEX ERN 4.3 & CISAC CWR identifier checksums and trailer verification."
