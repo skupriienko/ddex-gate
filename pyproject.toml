@@ -35,6 +35,11 @@ ddex-gate = "ddex_gate.cli:main"
 ddex-cwr-validator = "ddex_gate.cli:main"
 ddex-cwr-check = "ddex_gate.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/ddex-gate"
+Repository = "https://github.com/skupriienko/ddex-gate"
+Issues = "https://github.com/skupriienko/ddex-gate/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

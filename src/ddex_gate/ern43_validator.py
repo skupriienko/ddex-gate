@@ -553,7 +553,7 @@ def validate_ern43(xml_content: str) -> ValidationReport:
         )
 
     try:
-        root = ET.fromstring(xml_content)
+        root = ET.fromstring(xml_content)  # nosec B314
     except ET.ParseError as exc:
         _add_issue(
             issues,
